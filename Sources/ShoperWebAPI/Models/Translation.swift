@@ -34,7 +34,7 @@ public struct Translation: Codable, Sendable {
         self.seoUrl = try container.decodeIfPresent(String.self, forKey: .seoUrl)
         self.permalink = try container.decode(String.self, forKey: .permalink)
         self.order = try container.decodeInt(forKey: .order)
-        self.mainPage = try container.decodeBool(forKey: .mainPage)
-        self.mainPageOrder = try container.decodeInt(forKey: .mainPageOrder)
+        self.mainPage = try container.decodeBoolIfPresent(forKey: .mainPage) ?? false
+        self.mainPageOrder = try container.decodeIntIfPresent(forKey: .mainPageOrder) ?? 0
     }
 }
