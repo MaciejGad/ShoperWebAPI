@@ -91,8 +91,12 @@ public struct CreateProduct: Encodable, Sendable {
     /// mainImage, children, groupId, calculatedAvailabilityId, permalink, ...) are never copied
     /// because the target types don't expose them.
     ///
-    /// Not copied: `options`, `tagId` — the source `Product` model does not currently decode
-    /// per-product option assignments, and there is no single "tag_id" concept on a read product.
+    /// Not copied: `options`, `tagId` — there is no single "tag_id" concept on a read product
+    /// (only the `tags` array, which is copied below). `options` was tried and confirmed *not*
+    /// copyable as-is: `ProductInsert` rejects `Product.options`'s flat `[Int]` shape outright
+    /// (live API error: "Product option data for option '0' should be an array"), so the actual
+    /// expected shape is something other than a flat value-id list and hasn't been reverse
+    /// engineered yet.
     public init(copying product: Product) {
         self.categoryId = product.categoryId
         self.code = product.code
